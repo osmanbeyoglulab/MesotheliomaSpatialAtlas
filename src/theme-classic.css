@@ -1,0 +1,68 @@
+/* ===== Classic theme: the original navy / Pitt-gold design =====
+   Active when <html> has class "theme-classic". Overrides the pearl styles
+   in styles.css back to their original values. */
+
+/* Header */
+.theme-classic .site-header {
+  background: rgba(11, 42, 91, .97);
+  border-bottom: 3px solid var(--gold);
+  box-shadow: none;
+}
+.theme-classic .brand,
+.theme-classic .brand:hover { color: #fff; }
+.theme-classic .brand-logo { box-shadow: 0 0 0 2px rgba(255,184,28,.6); background: var(--navy-900); }
+.theme-classic .brand-sub { color: #c3d1ea; }
+.theme-classic .primary-nav a { color: #dbe5f5; }
+.theme-classic .primary-nav a:hover { background: rgba(255,255,255,.1); color: #fff; }
+.theme-classic .primary-nav a[aria-current='page'] { background: #fff; color: var(--navy-800); }
+.theme-classic .nav-toggle { color: #fff; }
+@media (max-width: 760px) {
+  .theme-classic .primary-nav { background: var(--navy-800); border-bottom: 3px solid var(--gold); box-shadow: none; }
+}
+
+/* Home page */
+.theme-classic .home { background: var(--bg); }
+.theme-classic .hero {
+  color: #fff;
+  border-bottom: 0;
+  background:
+    radial-gradient(900px 400px at 85% -10%, rgba(255,184,28,.18), transparent 60%),
+    radial-gradient(700px 500px at 0% 120%, rgba(80,140,255,.25), transparent 60%),
+    linear-gradient(160deg, var(--navy-800), var(--navy-900));
+}
+.theme-classic .ribbon-note { color: #c3d1ea; }
+.theme-classic .hero-ribbon { filter: drop-shadow(0 16px 28px rgba(0,0,0,.45)); }
+.theme-classic .hero h1 { color: #fff; }
+.theme-classic .hero-lead { color: #d6e0f2; }
+.theme-classic .hero .eyebrow { color: var(--gold); }
+.theme-classic .hero .btn-primary { background: var(--gold); color: var(--navy-900); }
+.theme-classic .hero .btn-primary:hover { background: #ffc94d; color: var(--navy-900); }
+.theme-classic .hero .btn-on-dark { background: transparent; color: #fff; border-color: rgba(255,255,255,.45); }
+.theme-classic .hero .btn-on-dark:hover { background: rgba(255,255,255,.1); color: #fff; border-color: #fff; }
+
+.theme-classic .home .stats {
+  background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow);
+}
+.theme-classic .home .stat { border-color: var(--line); }
+.theme-classic .home .stat dd { color: var(--navy-700); }
+.theme-classic .home .chips li { background: var(--navy-50); color: var(--navy-800); border-color: #d5e0f2; }
+.theme-classic .home .chips .chip-dapi { background: #e8f1ff; color: #1c63c9; border-color: #c4dbff; }
+.theme-classic .home .card { border-color: var(--line); }
+
+/* ===== Theme switch (for comparing designs) ===== */
+.theme-switch {
+  position: fixed; right: 16px; bottom: 16px; z-index: 60;
+  display: inline-flex; padding: 4px; gap: 2px;
+  background: rgba(255,255,255,.95); border: 1px solid #d3cec4; border-radius: 999px;
+  box-shadow: 0 6px 20px rgba(30,30,30,.15); font-size: .82rem;
+}
+.theme-switch button {
+  font: inherit; font-weight: 600; border: 0; cursor: pointer;
+  padding: 7px 14px; border-radius: 999px; background: transparent; color: #4a4e57;
+}
+.theme-switch button[aria-pressed='true'] { background: #2a2d33; color: #fff; }
+.theme-classic .theme-switch button[aria-pressed='true'] { background: var(--navy-800); }
+.theme-classic .hero::after { display: none; }
+
+/* The overview hero figure belongs to the Pearl theme; Original keeps the ribbon */
+.theme-classic .hero-overview { display: none; }

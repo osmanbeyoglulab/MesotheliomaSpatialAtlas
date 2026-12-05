@@ -1,0 +1,134 @@
+/* ===== Pearl theme, site-wide =====
+   Applies whenever the Original theme is not selected (<html> without class "theme-classic").
+   Two colors: pearl (the mesothelioma awareness color) for surfaces, and blue (mesothelioma's
+   second awareness color) for accents: buttons, links, selections, charts, footer.
+   The base styles in styles.css are written with navy tokens; here they are remapped.
+   To try another accent, change the five --accent values below. The Original theme is untouched. */
+
+:root:not(.theme-classic) {
+  --accent-900: #0f2a59;  /* deepest blue: footer, hero panel shade */
+  --accent-800: #173b7a;  /* hover / pressed */
+  --accent-700: #2453a6;  /* primary accent: buttons, links, selection, bars */
+  --accent-600: #3a6cc4;  /* lighter accent: active filter outline */
+  --accent-50: #eaf0fb;   /* tint: selected backgrounds */
+
+  /* Cool silver pearl (slightly blue) so surfaces match the hero's silver + blue,
+     instead of the warm, beige-leaning greys in styles.css */
+  --pearl-0: #fcfdfe;
+  --pearl-50: #f3f5f9;
+  --pearl-100: #eaeef4;
+  --pearl-200: #dce2ea;
+  --pearl-300: #c9d1dc;
+  --pearl-500: #8a93a1;
+  --pearl-700: #515a68;
+
+  --navy-900: var(--accent-900);
+  --navy-800: var(--accent-800);
+  --navy-700: var(--accent-700);
+  --navy-600: var(--accent-600);
+  --navy-50: var(--accent-50);
+  --gold: #b8a27a;       /* pearl-gold highlight, used sparingly */
+  --chart: var(--accent-700);
+  --ink: #22252b;
+  --ink-2: #474b53;
+  --muted: #626b78;
+  --line: var(--pearl-200);
+  --bg: var(--pearl-50);
+  --shadow: 0 1px 2px rgba(25, 40, 70, .05), 0 4px 16px rgba(25, 40, 70, .07);
+}
+
+/* Page background: same pearl wash as the home page */
+:root:not(.theme-classic) body { background: var(--pearl-50); }
+
+/* Header and hero use the same cool silver (styles.css has warm off-white here) */
+:root:not(.theme-classic) .site-header {
+  background: rgba(252, 253, 254, .92);
+  box-shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 4px 18px rgba(25, 40, 70, .06);
+}
+:root:not(.theme-classic) .home .stats {
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(25, 40, 70, .05), 0 10px 30px rgba(25, 40, 70, .08);
+}
+:root:not(.theme-classic) .big-frame.is-ok,
+:root:not(.theme-classic) .core-btn { background: var(--pearl-100); }
+
+/* Focus ring: charcoal reads clearly on pearl (gold would be too faint) */
+:root:not(.theme-classic) :focus-visible { outline-color: var(--accent-600); }
+
+/* Buttons and form controls */
+:root:not(.theme-classic) .btn-ghost { border-color: var(--pearl-300); }
+:root:not(.theme-classic) .btn-ghost:hover { border-color: var(--pearl-500); }
+:root:not(.theme-classic) .field select,
+:root:not(.theme-classic) .input { border-color: var(--pearl-300); }
+:root:not(.theme-classic) .field select:hover,
+:root:not(.theme-classic) .input:hover { border-color: var(--pearl-500); }
+:root:not(.theme-classic) .badge { background: var(--accent-700); color: #fff; }
+
+/* Chips and tags */
+:root:not(.theme-classic) .chips li { border-color: var(--pearl-300); }
+:root:not(.theme-classic) .tags li { background: var(--pearl-100); border-color: var(--pearl-200); }
+
+/* Data browser */
+:root:not(.theme-classic) .core-btn { background: var(--pearl-100); }
+:root:not(.theme-classic) .core-btn:hover { border-color: var(--pearl-500); }
+:root:not(.theme-classic) .core-btn.sel { box-shadow: 0 0 0 2px rgba(36, 83, 166, .25); }
+:root:not(.theme-classic) .strip-item:hover { border-color: var(--pearl-300); }
+:root:not(.theme-classic) .big-frame.is-ok { background: var(--pearl-100); }
+:root:not(.theme-classic) .big-frame.is-error { background: var(--pearl-50); border-color: var(--pearl-300); }
+:root:not(.theme-classic) .features { background: var(--pearl-0); }
+:root:not(.theme-classic) .spinner { border-top-color: var(--pearl-200); }
+:root:not(.theme-classic) .spinner.inline { border-top-color: var(--accent-700); }
+
+/* Cards: warm pearl edges instead of blue-gray */
+:root:not(.theme-classic) .card { border-color: var(--pearl-200); }
+
+/* Footer: deep blue with pearl text */
+:root:not(.theme-classic) .site-footer { color: #dfe3ea; border-top: 3px solid var(--pearl-300); }
+:root:not(.theme-classic) .footer-muted,
+:root:not(.theme-classic) .footer-copy { color: #b3bfd4; }
+:root:not(.theme-classic) .footer-links a,
+:root:not(.theme-classic) .footer-social a { color: #f1eee8; }
+:root:not(.theme-classic) .footer-links a:hover,
+:root:not(.theme-classic) .footer-social a:hover { color: #fff; }
+:root:not(.theme-classic) .footer-social a:hover { border-color: rgba(255, 255, 255, .5); }
+
+/* Review panel switch focus */
+:root:not(.theme-classic) .fr-label input:focus-visible + .fr-switch { outline-color: var(--accent-600); }
+:root:not(.theme-classic) .fr-label input:checked + .fr-switch { background: var(--accent-700); }
+
+/* Header: pearl bar, blue accents */
+:root:not(.theme-classic) .primary-nav a[aria-current='page'] { background: var(--accent-700); }
+:root:not(.theme-classic) .primary-nav a:hover { color: var(--accent-800); }
+:root:not(.theme-classic) .brand-logo { background: radial-gradient(circle at 35% 30%, var(--accent-600), var(--accent-900)); }
+:root:not(.theme-classic) .theme-switch button[aria-pressed='true'] { background: var(--accent-700); }
+
+/* ===== Home: text on the left, the study overview figure on the right =====
+   The figure replaces the ribbon in this theme; the figure section lower on the page
+   is hidden so it is not shown twice. Blue comes from the figure card's top edge,
+   the buttons, the eyebrow and the stat strip. */
+:root:not(.theme-classic) .hero-inner {
+  z-index: 1; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: center; gap: 48px;
+  padding-top: 56px; padding-bottom: 96px;
+}
+:root:not(.theme-classic) .hero h1 { font-size: clamp(2rem, 3.4vw, 2.9rem); max-width: none; }
+:root:not(.theme-classic) .hero-lead { font-size: clamp(1rem, 1.3vw, 1.15rem); }
+:root:not(.theme-classic) .hero-figure { display: none; }
+:root:not(.theme-classic) .overview-section { display: none; }
+/* The hero is pure white, the same as the figure's own background, so the figure
+   sits on the page with no frame. A blue line under the hero keeps the accent. */
+:root:not(.theme-classic) .hero { background: #fff; border-bottom: 3px solid var(--accent-700); }
+:root:not(.theme-classic) .home { background: linear-gradient(180deg, #fff 0, var(--pearl-50) 360px, var(--pearl-50) 100%); }
+:root:not(.theme-classic) .hero-overview { margin: 0; max-width: 620px; justify-self: end; }
+:root:not(.theme-classic) .hero-overview img { display: block; width: 100%; height: auto; }
+@media (max-width: 1100px) {
+  :root:not(.theme-classic) .hero-inner { grid-template-columns: 1fr; gap: 32px; }
+  :root:not(.theme-classic) .hero-copy { max-width: 720px; }
+  :root:not(.theme-classic) .hero-overview { max-width: 760px; justify-self: center; }
+}
+:root:not(.theme-classic) .hero .eyebrow { color: var(--accent-700); }
+:root:not(.theme-classic) .hero .btn-primary { background: var(--accent-700); }
+:root:not(.theme-classic) .hero .btn-primary:hover { background: var(--accent-900); }
+:root:not(.theme-classic) .hero .btn-on-dark:hover { border-color: var(--accent-600); color: var(--accent-800); }
+:root:not(.theme-classic) .home .stats { border-top-color: var(--accent-700); }
+:root:not(.theme-classic) .home .stat dd { color: var(--accent-700); }
+:root:not(.theme-classic) .home .chips li { background: var(--accent-50); color: var(--accent-800); border-color: #cbd8f0; }
