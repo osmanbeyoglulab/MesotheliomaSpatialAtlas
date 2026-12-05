@@ -1,0 +1,97 @@
+#!/usr/bin/env node
+// Fetches visitor statistics from GoatCounter's API and writes them to public/visitor-stats.json,
+// which the "Site visitors" page reads. Runs in GitHub Actions before each build (daily and on
+// every push), so the API key stays in GitHub's secret store and never reaches the browser.
+//
+// Environment:
+//   GOATCOUNTER_CODE   site code, e.g. "meso-atlas" (dashboard: https://meso-atlas.goatcounter.com)
+//   GOATCOUNTER_TOKEN  API key (GoatCounter → your user menu → API → "Read statistics")
+// With either missing, it does nothing and exits successfully, so builds never fail because of it.
+//
+// API reference: https://www.goatcounter.com/help/api (rate limit: 4 requests per second).
+
+import { writeFile } from 'node:fs/promises';
+
+const code = (process.env.GOATCOUNTER_CODE || '').trim();
+const token = (process.env.GOATCOUNTER_TOKEN || '').trim();
+const OUT = new URL('../public/visitor-stats.json', import.meta.url);
+
+if (!code || !token) {
+  console.log('visitor-stats: GOATCOUNTER_CODE / GOATCOUNTER_TOKEN not set; skipping.');
+  process.exit(0);
+}
+
+const API = `https://${code}.goatcounter.com/api/v0`;
+const DAY = 86400000;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const hour = (d) => new Date(Math.floor(d.getTime() / 3600000) * 3600000).toISOString().replace('.000Z', 'Z');
+
+async function get(path, params = {}) {
+  const url = `${API}${path}?${new URLSearchParams(params)}`;
+  for (let attempt = 1; ; attempt++) {
+    const r = await fetch(url, { headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' } });
+    if (r.ok) {
+      await sleep(300); // stay well under 4 requests/second
+      return r.json();
+    }
+    if (r.status === 429 && attempt < 5) {
+      await sleep(1000 * (Number(r.headers.get('X-Rate-Limit-Reset')) || attempt));
+      continue;
+    }
+    throw new Error(`${r.status} ${r.statusText} for ${path}: ${(await r.text()).slice(0, 300)}`);
+  }
+}
+
+const now = new Date();
+const end = hour(now);
+const since = (days) => hour(new Date(now.getTime() - days * DAY));
+
+// Visits per day for the last 365 days, fetched in ~3-month windows.
+async function daily() {
+  const byDay = new Map();
+  // Windows start and end at midnight UTC so no day is split between two requests.
+  const midnight = (days) => {
+    const d = new Date(now.getTime() - days * DAY);
+    d.setUTCHours(0, 0, 0, 0);
+    return hour(d);
+  };
+  for (let back = 365; back > 0; back -= 92) {
+    const start = midnight(back);
+    const stop = back - 92 > 0 ? midnight(back - 92) : end;
+    const res = await get('/stats/total', { start, end: stop });
+    for (const s of res.stats || []) byDay.set(s.day, (byDay.get(s.day) || 0) + (s.daily || 0));
+  }
+  return [...byDay].sort(([a], [b]) => a.localeCompare(b)).map(([day, n]) => ({ day, n }));
+}
+
+const list = (rows, key = 'name') => (rows || []).map((r) => ({ name: r[key] || '(unknown)', n: r.count || 0 }));
+
+async function main() {
+  const start30 = since(30);
+  const [days, allTime, hits] = [await daily(), await get('/stats/total', { start: '2020-01-01T00:00:00Z', end }), await get('/stats/hits', { start: start30, end, limit: 15 })];
+  const breakdown = {};
+  for (const page of ['toprefs', 'locations', 'browsers', 'systems', 'sizes']) {
+    breakdown[page] = list((await get(`/stats/${page}`, { start: start30, end, limit: 10 })).stats);
+  }
+  const out = {
+    generated: now.toISOString(),
+    source: `https://${code}.goatcounter.com`,
+    totalAllTime: allTime.total ?? null,
+    daily: days,
+    period: { days: 30, start: start30, end },
+    pages: (hits.hits || []).filter((h) => !h.event).map((h) => ({ name: h.title ? `${h.title} (${h.path})` : h.path, n: h.count || 0 })),
+    referrers: breakdown.toprefs,
+    countries: breakdown.locations,
+    browsers: breakdown.browsers,
+    systems: breakdown.systems,
+    screens: breakdown.sizes,
+  };
+  await writeFile(OUT, JSON.stringify(out, null, 1));
+  console.log(`visitor-stats: wrote ${days.length} days, ${out.pages.length} pages, all-time total ${out.totalAllTime}.`);
+}
+
+main().catch((e) => {
+  // Never fail the site build because of statistics; the page falls back to "not available yet".
+  console.warn(`visitor-stats: ${e.message}`);
+  process.exit(0);
+});

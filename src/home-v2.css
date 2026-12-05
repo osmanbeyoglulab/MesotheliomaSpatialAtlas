@@ -1,0 +1,91 @@
+/* ===== Redesigned home page (feature "homeV2") =====
+   Uses the theme tokens (--navy-* / --accent-*, --pearl-*, --line, --muted), so it follows
+   both Pearl and Original. */
+
+/* Hero: no decorative line under it; numbers follow in their own row */
+.home-v2 .hero { border-bottom: 0; }
+:root:not(.theme-classic) .home-v2 .hero { border-bottom: 1px solid var(--line); }
+.home-v2 .hero-inner { padding-bottom: 64px; }
+.home-v2 .overview-section { display: none; }
+
+/* Key numbers: a quiet row, no card, no overlap */
+.v2-facts { background: var(--card, #fff); border-bottom: 1px solid var(--line); }
+.v2-facts-row { display: grid; grid-template-columns: repeat(5, 1fr); margin: 0 auto; }
+.v2-facts-row > div { padding: 22px 24px; border-left: 1px solid var(--line); display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.v2-facts-row > div:first-child { border-left: 0; padding-left: 0; }
+.v2-facts-row dd { margin: 0; font-family: var(--serif); font-size: 1.9rem; font-weight: 700; line-height: 1.1; color: var(--navy-700); }
+.v2-facts-row dt { margin-top: 6px; font-size: .8rem; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+
+.v2-section { padding-top: 56px; padding-bottom: 8px; }
+.v2-h2 { font-family: var(--serif); font-size: 1.6rem; margin: 0 0 20px; }
+
+/* Three cards: what you can do here */
+.v2-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.v2-card {
+  display: flex; flex-direction: column; gap: 6px; padding: 24px; color: inherit; text-decoration: none;
+  background: var(--card, #fff); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.v2-card h3 { margin: 6px 0 2px; font-size: 1.1rem; }
+.v2-card p { margin: 0 0 6px; color: var(--ink-2); line-height: 1.55; font-size: .95rem; }
+.v2-card .chips { margin-bottom: 8px; }
+.v2-card-link { transition: border-color .15s, box-shadow .15s, transform .15s; }
+.v2-card-link:hover { border-color: var(--navy-600); transform: translateY(-2px); color: inherit; }
+.v2-icon {
+  display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px;
+  background: var(--navy-50); color: var(--navy-700);
+}
+.v2-panel-name { font-size: .78rem !important; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--muted) !important; margin: 6px 0 4px !important; }
+.v2-cite a { font-weight: 600; }
+.v2-doi { font-size: .88rem !important; }
+.v2-more { margin-top: auto; padding-top: 8px; display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--navy-700); }
+
+/* About: short paragraphs + "At a glance" */
+.v2-about { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 48px; padding-bottom: 72px; }
+.v2-prose p { max-width: 68ch; color: var(--ink-2); line-height: 1.7; margin: 0 0 14px; }
+.v2-glance { border-left: 3px solid var(--navy-700); padding: 4px 0 4px 24px; align-self: start; }
+.v2-glance h3 { margin: 0 0 12px; font-size: 1rem; }
+.v2-glance dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 10px 16px; font-size: .9rem; }
+.v2-glance dt { color: var(--muted); font-weight: 600; }
+.v2-glance dd { margin: 0; color: var(--ink); }
+.v2-inst { display: block; }
+
+@media (max-width: 1000px) {
+  .v2-cards { grid-template-columns: 1fr; }
+  .v2-about { grid-template-columns: 1fr; gap: 24px; }
+}
+@media (max-width: 760px) {
+  .v2-facts-row { grid-template-columns: repeat(2, 1fr); }
+  .v2-facts-row > div { padding: 16px 0 16px 16px; border-top: 1px solid var(--line); }
+  .v2-facts-row > div:nth-child(odd) { border-left: 0; padding-left: 0; }
+  .v2-facts-row > div:nth-child(-n+2) { border-top: 0; }
+  .v2-section { padding-top: 36px; }
+}
+
+/* Study design figure (Original theme; Pearl has it in the hero) */
+:root:not(.theme-classic) .v2-design { display: none; }
+.v2-design-fig {
+  margin: 0; max-width: 880px; padding: 20px; background: #fff;
+  border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.v2-design-fig img { display: block; width: 100%; height: auto; }
+
+/* Footer (redesign): brand + icons, then two labeled link columns (no repeat of the top menu) */
+.footer-v2-grid {
+  display: grid; grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr)); gap: 32px;
+  padding-top: 40px; padding-bottom: 28px;
+}
+.footer-v2-about { display: flex; flex-direction: column; gap: 18px; }
+.footer-v2 nav { display: flex; flex-direction: column; gap: 9px; }
+.footer-v2 nav h2 {
+  margin: 0 0 4px; font-family: inherit; font-size: .74rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  color: #9fb1d1;
+}
+.footer-v2 nav a { color: #dbe5f5; text-decoration: none; font-size: .9rem; }
+.footer-v2 nav a:hover { color: #fff; text-decoration: underline; }
+@media (max-width: 900px) {
+  .footer-v2-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer-v2-about { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+  .footer-v2-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
+}
