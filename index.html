@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mesothelioma Spatial Atlas</title>
+<link rel="icon" href="meso_ribbon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<!-- Google Analytics (same property as the Streamlit site) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GJ8KNPB8W8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-GJ8KNPB8W8');
+</script>
+</head>
+<body>
+<nav class="topnav">
+  <a href="#about" data-tab="about">🏠 About</a>
+  <a href="#data" data-tab="data">📊 Data</a>
+  <a href="#contact" data-tab="contact">☎️ Contact</a>
+  <a href="#citation" data-tab="citation">📲 Citation</a>
+</nav>
+
+<main>
+  <!-- ABOUT -->
+  <section id="tab-about" class="tab">
+    <div class="narrow">
+      <img src="home.png" alt="Mesothelioma Spatial Atlas overview" class="hero">
+      <p class="lead">To support the research community in investigating our malignant mesothelioma multiplex immunofluorescence (mIF) dataset, we created the web resource providing interactive visualizations mIF and hematoxylin and eosin (H&amp;E) images of tumor samples. More specifically, our interactive web resource includes mIF images from tissue microarrays (TMAs, n=3) of samples from patients with malignant peritoneal and pleural mesothelioma (MPeM and MPM, respectively) to elucidate the spatial distributions of major immune cell populations and their association with LAG3, BAP1, NF2, and MTAP expression, the latter as a proxy for CDKN2A/B. Our web resource provides unique and valuable data for testing hypotheses about malignant mesothelioma tumor immune microenvironment that could facilitate the understanding of pathogenesis and identify novel therapies.</p>
+      <p>Read our paper from here 👉 <a href="https://aacrjournals.org/cancerrescommun/article/4/8/2133/747011/Spatial-Landscape-of-Malignant-Pleural-and" target="_blank" rel="noopener">Spatial Landscape of Malignant Pleural and Peritoneal Mesothelioma Tumor Immune Microenvironments</a></p>
+    </div>
+  </section>
+
+  <!-- DATA -->
+  <section id="tab-data" class="tab">
+    <div class="filters" id="filters"></div>
+    <div class="data-layout">
+      <aside class="picker">
+        <h3 id="picker-title">Please select a core.</h3>
+        <div id="picker-count" class="muted"></div>
+        <div id="picker" class="picker-grid"></div>
+      </aside>
+      <div class="viewer" id="viewer">
+        <div class="strip-labels">
+          <span class="strip-spacer"></span>
+          <span class="strip-label">Panel-Marker</span>
+          <span class="strip-label">Panel-Protein</span>
+        </div>
+        <div id="strip" class="strip"></div>
+        <hr>
+        <div class="detail">
+          <div class="types">
+            <h4 class="sec">Image type</h4>
+            <div id="types"></div>
+          </div>
+          <div class="big">
+            <div id="big-status" class="muted"></div>
+            <a id="big-link" target="_blank" rel="noopener"><img id="big-img" alt=""></a>
+            <div id="big-actions" class="actions">
+              <a id="full-link" target="_blank" rel="noopener">Click here to view full size image ↗</a>
+              <button id="download" class="btn">⬇ Download image</button>
+              <button id="copy-link" class="btn btn-ghost">🔗 Copy link to this image</button>
+            </div>
+          </div>
+          <div class="features">
+            <h4 class="sec">Core feature</h4>
+            <div id="features"></div>
+          </div>
+        </div>
+      </div>
+      <div class="viewer empty" id="viewer-empty">No core for current selection.</div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="tab-contact" class="tab">
+    <div class="contact">
+      <div>
+        <img src="murdoch.png" alt="Murdoch building" class="contact-img">
+        <p class="big-text">University of Pittsburgh, UPMC Hillman Cancer Center, Assembly Building</p>
+        <p>Hatice Osmanbeyoglu<br>Principal Investigator<br>✉️ <a href="mailto:osmanbeyogluhu@pitt.edu">osmanbeyogluhu@pitt.edu</a></p>
+        <p class="big-text">Xiaojun Ma<br>Senior Software Engineer<br>✉️ <a href="mailto:xim33@pitt.edu">xim33@pitt.edu</a></p>
+      </div>
+      <div class="map">
+        <iframe title="Map" loading="lazy" allowfullscreen
+          src="https://maps.google.com/maps?width=100%25&amp;height=600&amp;hl=en&amp;q=3420%20Forbes%20Avenue%20Pittsburgh,%20PA%2015213&amp;t=p&amp;z=14&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- CITATION -->
+  <section id="tab-citation" class="tab">
+    <div class="narrow">
+      <h2>Citation guidelines for the Mesothelioma Spatial Atlas</h2>
+      <p class="big-text">While we encourage you to use these resources for your research and commercial purposes, we want to ensure that our content is given proper citation in all cases where it is used.</p>
+      <h3>General citation for the Mesothelioma Spatial Atlas</h3>
+      <p class="big-text">If you cite, display, or reference this website in any format—print, web, presentations, grant applications, blogs, or other works—you must include the reference: <span id="site-url"></span>.</p>
+      <h3>Specific citation for image, channel or data</h3>
+      <p class="big-text">If you use images, or reference a specific image type, or other data downloaded from the site, in addition to citing the Mesothelioma Spatial Atlas, please also cite the specific image, or data used and the URL that links directly to that information in a manner that will allow a third party to navigate to that image or data on the site. (On the Data page, “Copy link to this image” gives you that URL.)</p>
+      <h3>Citation</h3>
+      <p class="big-text">If you find the images or data from this website helpful, please cite the paper: <a href="https://aacrjournals.org/cancerrescommun/article/4/8/2133/747011/Spatial-Landscape-of-Malignant-Pleural-and" target="_blank" rel="noopener">https://aacrjournals.org/cancerrescommun/article/4/8/2133/747011/Spatial-Landscape-of-Malignant-Pleural-and</a></p>
+      <p class="big-text">Click below for a downloadable citation</p>
+      <div class="cite-row">
+        <a class="btn" id="apa" download="citations_apa.txt">APA</a>
+        <a class="btn" id="mla" download="citations_mla.txt">MLA</a>
+        <img src="Lung_Line.jpg" alt="" class="cite-img">
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <hr>
+  <p class="small">© 2025 Osmanbeyoglulab.com. All rights reserved.</p>
+  <a href="https://www.pitt.edu/"><img class="icon" src="https://upload.wikimedia.org/wikipedia/en/thumb/f/fb/University_of_Pittsburgh_seal.svg/300px-University_of_Pittsburgh_seal.svg.png" alt="University of Pittsburgh" width="45" height="45"></a>
+  <a href="https://github.com/osmanbeyoglulab"><img class="icon" src="https://cdn-icons-png.flaticon.com/512/25/25231.png" alt="GitHub" width="45" height="45"></a>
+  <a href="https://twitter.com/hosmanbeyoglu?lang=en"><img class="icon" src="https://upload.wikimedia.org/wikipedia/commons/6/6f/Logo_of_Twitter.svg" alt="Twitter" width="45" height="40"></a>
+  <a href="https://scholar.google.com/citations?user=YzCsmdgAAAAJ&amp;hl=en&amp;inst=7044483460239389945"><img class="icon" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Google_Scholar_logo.svg/512px-Google_Scholar_logo.svg.png" alt="Google Scholar" width="45" height="45"></a>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
