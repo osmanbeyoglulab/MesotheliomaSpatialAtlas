@@ -74,11 +74,11 @@ load GoatCounter's script and record one view per page (`src/analytics.js`). The
 pages, referrers, countries, browsers, systems, screen sizes, by day or hour, any date range).
 Lab members can be added under the dashboard's Settings → Users.
 
-**Public "Site visitors" page (proposal, feature `visits`).** An optional page on the site itself
+**Public "Site visitors" page (approved, feature `visits`).** A page on the site itself
 (`#visitors`) charting visits per day, week and month, plus a visit counter in the footer. Once a day
 (and on every push) the deploy workflow runs `scripts/fetch-visitor-stats.mjs`, which reads GoatCounter's
 API and writes `public/visitor-stats.json` into the build; the page draws its charts from that file, so the
-API key never reaches the browser. Only needed if this proposal is approved:
+API key never reaches the browser. One-time setup:
 
 1. In GoatCounter, open your user menu → **API**, create a key with permission to read statistics.
 2. In the GitHub repo: **Settings → Secrets and variables → Actions**
