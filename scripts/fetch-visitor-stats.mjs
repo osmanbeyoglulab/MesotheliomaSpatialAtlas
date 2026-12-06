@@ -12,12 +12,16 @@
 
 import { writeFile } from 'node:fs/promises';
 
+// In GitHub Actions, also show messages as annotations on the run's summary page (readable without
+// opening the log). Locally they are printed as usual.
+const note = (msg) => console.log(process.env.GITHUB_ACTIONS ? `::warning title=visitor-stats::${msg}` : `visitor-stats: ${msg}`);
+
 const code = (process.env.GOATCOUNTER_CODE || '').trim();
 const token = (process.env.GOATCOUNTER_TOKEN || '').trim();
 const OUT = new URL('../public/visitor-stats.json', import.meta.url);
 
 if (!code || !token) {
-  console.log('visitor-stats: GOATCOUNTER_CODE / GOATCOUNTER_TOKEN not set; skipping.');
+  note('GOATCOUNTER_CODE / GOATCOUNTER_TOKEN not set; skipping.');
   process.exit(0);
 }
 
@@ -37,7 +41,7 @@ async function get(path, params = {}) {
     // GoatCounter answers 404 "not found" for a date range with no visits at all (for example, the
     // months before counting started). That is not an error: it means zero visits.
     if (r.status === 404) {
-      console.warn(`visitor-stats: 404 for ${path} ${params.start || ''}..${params.end || ''}; counted as no visits.`);
+      note(`404 for ${path} ${params.start || ''}..${params.end || ''}; counted as no visits.`);
       await sleep(300);
       return {};
     }
@@ -97,11 +101,11 @@ async function main() {
     screens: breakdown.sizes,
   };
   await writeFile(OUT, JSON.stringify(out, null, 1));
-  console.log(`visitor-stats: wrote ${days.length} days, ${out.pages.length} pages, all-time total ${out.totalAllTime}.`);
+  note(`wrote ${days.length} days, ${out.pages.length} pages, all-time total ${out.totalAllTime}.`);
 }
 
 main().catch((e) => {
   // Never fail the site build because of statistics; the page falls back to "not available yet".
-  console.warn(`visitor-stats: ${e.message}`);
+  note(e.message);
   process.exit(0);
 });
