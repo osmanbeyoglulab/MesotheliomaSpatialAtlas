@@ -13,7 +13,7 @@ export const FEATURES = [
       'Visits are already counted (approved; view them in the private GoatCounter dashboard). This proposal adds a public “Site visitors” page that charts visits per day, week and month, plus top pages, referrers, countries, browsers and devices, and a visit counter in the footer.',
     setup:
       'Needs a GoatCounter API key stored as a GitHub secret; until then the page shows clearly labeled sample data. Steps: README → “Visitor statistics”.',
-    approved: false,
+    approved: true, // approved Dec 5, 2026
   },
   {
     id: 'stats',
