@@ -38,10 +38,15 @@ async function get(path, params = {}) {
       await sleep(300); // stay well under 4 requests/second
       return r.json();
     }
-    // GoatCounter answers 404 "not found" for a date range with no visits at all (for example, the
-    // months before counting started). That is not an error: it means zero visits.
+    // GoatCounter sometimes answers 404 "not found" for a date range even when it has visits (the
+    // same request can succeed a moment later), and for ranges with no visits at all. Retry twice,
+    // then count it as no visits.
     if (r.status === 404) {
-      note(`404 for ${path} ${params.start || ''}..${params.end || ''}; counted as no visits.`);
+      if (attempt < 3) {
+        await sleep(1500 * attempt);
+        continue;
+      }
+      note(`404 for ${path} ${params.start || ''}..${params.end || ''} after 3 tries; counted as no visits.`);
       await sleep(300);
       return {};
     }
@@ -82,7 +87,11 @@ const list = (rows, key = 'name') => (rows || []).map((r) => ({ name: r[key] || 
 
 async function main() {
   const start30 = since(30) < FIRST_DAY ? FIRST_DAY : since(30);
-  const [days, allTime, hits] = [await daily(), await get('/stats/total', { start: FIRST_DAY, end }), await get('/stats/hits', { start: start30, end, limit: 15 })];
+  let [days, allTime, hits] = [await daily(), await get('/stats/total', { start: FIRST_DAY, end }), await get('/stats/hits', { start: start30, end, limit: 15 })];
+  // The all-time request also lists visits per day; use it if the per-day requests came back empty.
+  if (!days.some((d) => d.n) && allTime.stats?.length) {
+    days = allTime.stats.map((s) => ({ day: s.day, n: s.daily || 0 })).slice(-365);
+  }
   const breakdown = {};
   for (const page of ['toprefs', 'locations', 'browsers', 'systems', 'sizes']) {
     breakdown[page] = list((await get(`/stats/${page}`, { start: start30, end, limit: 10 })).stats);
