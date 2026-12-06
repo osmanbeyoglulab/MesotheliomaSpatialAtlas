@@ -34,6 +34,13 @@ async function get(path, params = {}) {
       await sleep(300); // stay well under 4 requests/second
       return r.json();
     }
+    // GoatCounter answers 404 "not found" for a date range with no visits at all (for example, the
+    // months before counting started). That is not an error: it means zero visits.
+    if (r.status === 404) {
+      console.warn(`visitor-stats: 404 for ${path} ${params.start || ''}..${params.end || ''}; counted as no visits.`);
+      await sleep(300);
+      return {};
+    }
     if (r.status === 429 && attempt < 5) {
       await sleep(1000 * (Number(r.headers.get('X-Rate-Limit-Reset')) || attempt));
       continue;
@@ -42,6 +49,8 @@ async function get(path, params = {}) {
   }
 }
 
+// Counting started on this day; never ask GoatCounter about earlier dates (it can answer 404 for them).
+const FIRST_DAY = '2026-12-05T00:00:00Z';
 const now = new Date();
 const end = hour(now);
 const since = (days) => hour(new Date(now.getTime() - days * DAY));
@@ -56,8 +65,9 @@ async function daily() {
     return hour(d);
   };
   for (let back = 365; back > 0; back -= 92) {
-    const start = midnight(back);
     const stop = back - 92 > 0 ? midnight(back - 92) : end;
+    if (stop <= FIRST_DAY) continue;
+    const start = midnight(back) < FIRST_DAY ? FIRST_DAY : midnight(back);
     const res = await get('/stats/total', { start, end: stop });
     for (const s of res.stats || []) byDay.set(s.day, (byDay.get(s.day) || 0) + (s.daily || 0));
   }
@@ -67,8 +77,8 @@ async function daily() {
 const list = (rows, key = 'name') => (rows || []).map((r) => ({ name: r[key] || '(unknown)', n: r.count || 0 }));
 
 async function main() {
-  const start30 = since(30);
-  const [days, allTime, hits] = [await daily(), await get('/stats/total', { start: '2020-01-01T00:00:00Z', end }), await get('/stats/hits', { start: start30, end, limit: 15 })];
+  const start30 = since(30) < FIRST_DAY ? FIRST_DAY : since(30);
+  const [days, allTime, hits] = [await daily(), await get('/stats/total', { start: FIRST_DAY, end }), await get('/stats/hits', { start: start30, end, limit: 15 })];
   const breakdown = {};
   for (const page of ['toprefs', 'locations', 'browsers', 'systems', 'sizes']) {
     breakdown[page] = list((await get(`/stats/${page}`, { start: start30, end, limit: 10 })).stats);
