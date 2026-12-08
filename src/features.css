@@ -181,6 +181,15 @@ button.bar-row { width: 100%; font: inherit; text-align: left; border: 0; backgr
 }
 .big-frame.is-ok .iv-stage { background: repeating-conic-gradient(#e9e9e9 0 25%, #f6f6f6 0 50%) 0 0 / 16px 16px; }
 .iv.is-full .iv-stage { flex: 1; aspect-ratio: auto; max-height: none; height: 100%; }
+.iv.is-full .iv-stage { min-height: 0; }
+/* Full screen: the clip result floats over the image, bottom-right */
+.iv.is-full .iv-result {
+  position: absolute; right: 32px; bottom: 32px; z-index: 5; margin: 0; max-width: min(460px, calc(100% - 64px));
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .28); padding: 10px 12px; gap: 12px;
+}
+.iv.is-full .iv-result-img { width: 96px !important; height: 96px !important; }
+.iv.is-full .iv-result-meta { margin-bottom: 8px; }
+.iv.is-full .iv-error { position: absolute; right: 32px; bottom: 32px; z-index: 5; margin: 0; padding: 8px 12px; background: var(--card, #fff); border-radius: 6px; box-shadow: 0 8px 28px rgba(0, 0, 0, .28); }
 .iv-stage:focus-visible { box-shadow: inset 0 0 0 3px var(--navy-600); }
 .iv-img {
   position: absolute; left: 0; top: 0; max-width: none !important; max-height: none !important; height: auto;

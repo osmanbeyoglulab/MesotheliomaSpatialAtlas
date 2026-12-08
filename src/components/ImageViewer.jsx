@@ -21,8 +21,8 @@ const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 const TOOLS = [
   ['zoom', 'Zoom', IconZoomBox, 'Zoom', <>drag a box on the image to zoom (or use the mouse wheel, or pinch). Double-click or <em>Reset</em> to see the whole image again.</>],
   ['pan', 'Pan', IconMove, 'Pan', <>drag (or swipe with two fingers) to move the image. Mouse wheel or pinch to zoom; double-click or <em>Reset</em> to see the whole image again.</>],
-  ['rect', 'Rectangle clip', IconRect, 'Rectangle clip', <>drag a box around a region to clip it at full resolution, then download or copy it below.</>],
-  ['lasso', 'Freehand clip', IconLasso, 'Freehand clip', <>hold and draw around a region to clip it at full resolution, then download or copy it below.</>],
+  ['rect', 'Rectangle clip', IconRect, 'Rectangle clip', <>drag a box around a region to clip it at full resolution, then download or copy it below. Click once or press Esc to remove it.</>],
+  ['lasso', 'Freehand clip', IconLasso, 'Freehand clip', <>hold and draw around a region to clip it at full resolution, then download or copy it below. Click once or press Esc to remove it.</>],
 ];
 
 function bounds(sel) {
@@ -236,6 +236,7 @@ export default function ImageViewer({ url, name, alt, onLoad, onError }) {
 
   const onPointerDown = (e) => {
     if (!nat || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    stageRef.current.focus({ preventScroll: true });
     try {
       stageRef.current.setPointerCapture(e.pointerId);
     } catch {
@@ -297,7 +298,10 @@ export default function ImageViewer({ url, name, alt, onLoad, onError }) {
 
   const finish = async (selection) => {
     const b = bounds(selection);
-    if (b.w * viewRef.current.s < 6 || b.h * viewRef.current.s < 6 || (selection.type === 'lasso' && selection.points.length < 3)) return;
+    if (b.w * viewRef.current.s < 6 || b.h * viewRef.current.s < 6 || (selection.type === 'lasso' && selection.points.length < 3)) {
+      clear(); // a plain click removes the current selection
+      return;
+    }
     setSel(selection);
     setClipError(null);
     try {
@@ -410,6 +414,11 @@ export default function ImageViewer({ url, name, alt, onLoad, onError }) {
                 <Icon />
               </button>
             ))}
+            {(sel || clip || clipError) && (
+              <button type="button" className="iv-btn" title="Remove selection (Esc)" aria-label="Remove selection" onClick={clear}>
+                <IconClose />
+              </button>
+            )}
           </div>
           <div className="iv-group" role="group" aria-label="Zoom">
             <button type="button" className="iv-btn" title="Zoom in (+)" aria-label="Zoom in" onClick={() => zoomCenter(1.25)}><IconPlus /></button>
@@ -490,10 +499,11 @@ export default function ImageViewer({ url, name, alt, onLoad, onError }) {
             </svg>
           )}
         </div>
-      </div>
 
-      {clipError && <p className="iv-error" role="alert">{clipError}</p>}
-      {clip && <ClipResult clip={clip} name={name} onClear={clear} />}
+        {/* Inside .iv so the clip result also shows in full screen */}
+        {clipError && <p className="iv-error" role="alert">{clipError}</p>}
+        {clip && <ClipResult clip={clip} name={name} onClear={clear} />}
+      </div>
     </div>
   );
 }
