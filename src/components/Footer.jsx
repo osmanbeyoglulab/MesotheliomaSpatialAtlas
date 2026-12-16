@@ -6,9 +6,9 @@ const SEAL = 'https://upload.wikimedia.org/wikipedia/en/thumb/f/fb/University_of
 function Social() {
   return (
     <div className="footer-social">
-      <a href="https://github.com/osmanbeyoglulab" aria-label="Osmanbeyoglu Lab on GitHub" title="GitHub"><IconGitHub /></a>
-      <a href="https://twitter.com/hosmanbeyoglu?lang=en" aria-label="Hatice Osmanbeyoglu on X (Twitter)" title="X (Twitter)"><IconX /></a>
-      <a href="https://scholar.google.com/citations?user=YzCsmdgAAAAJ&hl=en&inst=7044483460239389945" aria-label="Google Scholar" title="Google Scholar"><IconScholar /></a>
+      <a href="https://github.com/osmanbeyoglulab" target="_blank" rel="noopener" aria-label="Osmanbeyoglu Lab on GitHub, opens in a new tab" title="GitHub"><IconGitHub /></a>
+      <a href="https://twitter.com/hosmanbeyoglu?lang=en" target="_blank" rel="noopener" aria-label="Hatice Osmanbeyoglu on X (formerly Twitter), opens in a new tab" title="X (formerly Twitter)"><IconX /></a>
+      <a href="https://scholar.google.com/citations?user=YzCsmdgAAAAJ&hl=en&inst=7044483460239389945" target="_blank" rel="noopener" aria-label="Google Scholar profile, opens in a new tab" title="Google Scholar"><IconScholar /></a>
     </div>
   );
 }
