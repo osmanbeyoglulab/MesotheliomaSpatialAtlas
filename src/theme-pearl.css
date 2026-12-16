@@ -93,10 +93,6 @@
 :root:not(.theme-classic) .footer-social a:hover { color: #fff; }
 :root:not(.theme-classic) .footer-social a:hover { border-color: rgba(255, 255, 255, .5); }
 
-/* Review panel switch focus */
-:root:not(.theme-classic) .fr-label input:focus-visible + .fr-switch { outline-color: var(--accent-600); }
-:root:not(.theme-classic) .fr-label input:checked + .fr-switch { background: var(--accent-700); }
-
 /* Header: pearl bar, blue accents */
 :root:not(.theme-classic) .primary-nav a[aria-current='page'] { background: var(--accent-700); }
 :root:not(.theme-classic) .primary-nav a:hover { color: var(--accent-800); }

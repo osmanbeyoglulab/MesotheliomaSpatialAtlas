@@ -1,9 +1,7 @@
-import { useEffect, useState } from 'react';
-
 // Proposed features, each behind its own switch so they can be reviewed and approved one by one.
 // `approved: true` means the feature is part of the site. `approved: false` means it is a proposal:
 // it is ON while previewing locally (npm run dev, or any URL with ?review) so it can be tried, and
-// OFF in a normal production build. The "Review new features" panel switches each one on or off.
+// OFF in a normal production build.
 // After you approve a feature, set approved: true here (or remove the flag and its checks).
 export const FEATURES = [
   {
@@ -44,47 +42,24 @@ export const FEATURES = [
   },
 ];
 
-const KEY = 'meso-feature-review';
-// Review mode: local dev server, or ?review in the URL (e.g. on a staging copy).
+// Review mode: local dev server, or ?review in the URL. All features are approved now, so this
+// only matters for unapproved features (none at the moment) and for sample data on the
+// Site visitors page.
 export const REVIEW = import.meta.env.DEV || new URLSearchParams(window.location.search).has('review');
-const listeners = new Set();
 
-function readOverrides() {
-  try {
-    return JSON.parse(window.localStorage.getItem(KEY)) || {};
-  } catch {
-    return {};
-  }
+// The review panel that switched features on and off is gone; forget any choices it saved.
+try {
+  window.localStorage.removeItem('meso-feature-review');
+} catch {
+  /* storage blocked: nothing to forget */
 }
-
-let overrides = readOverrides();
 
 export function isOn(id) {
   const f = FEATURES.find((x) => x.id === id);
-  if (!f) return false;
-  if (REVIEW && id in overrides) return overrides[id];
-  return f.approved || REVIEW;
+  return !!f && (f.approved || REVIEW);
 }
 
-export function setFeature(id, on) {
-  overrides = { ...overrides, [id]: on };
-  window.localStorage.setItem(KEY, JSON.stringify(overrides));
-  listeners.forEach((l) => l());
-}
-
-export function resetFeatures() {
-  overrides = {};
-  window.localStorage.removeItem(KEY);
-  listeners.forEach((l) => l());
-}
-
-// React hook: re-renders when any feature switch changes.
+// React hook kept for the pages that use it; feature switches no longer change at run time.
 export function useFeature(id) {
-  const [, tick] = useState(0);
-  useEffect(() => {
-    const l = () => tick((n) => n + 1);
-    listeners.add(l);
-    return () => listeners.delete(l);
-  }, []);
   return isOn(id);
 }
