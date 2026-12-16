@@ -3,16 +3,14 @@ import { DOI_URL, FILTERS, PAPER_TITLE, PAPER_URL, TYPES } from '../config.js';
 import { useCores } from '../hooks/useCores.js';
 import { IconArrow, IconFilter, IconLayers, IconQuote } from '../components/Icons.jsx';
 
-// Body of the redesigned home page (feature "homeV2"). The hero above it is shared with
-// the current home page; this replaces the floating number strip, the figure section and
-// the single long "About" paragraph.
+// Body of the home page, below the hero (see About.jsx): key numbers, what you can do,
+// and the About text.
 
 const INSTITUTES = [
   ['Pitt', 'University of Pittsburgh'],
   ['Penn', 'University of Pennsylvania'],
   ['RPCI', 'Roswell Park Comprehensive Cancer Center'],
 ];
-const BASE = import.meta.env.BASE_URL;
 const markers = (panel) => TYPES.filter((t) => t.panel === panel && !t.dir.startsWith('multi')).map((t) => t.label);
 
 function useFacts() {
@@ -96,23 +94,6 @@ export function HomeBody() {
             <a className="v2-more" href="#citation">Citation formats <IconArrow width="16" height="16" /></a>
           </div>
         </div>
-      </section>
-
-      {/* Original theme only (Pearl shows the figure in the hero) */}
-      <section className="container v2-section v2-design" aria-labelledby="v2-design-h">
-        <h2 id="v2-design-h" className="v2-h2">Study design</h2>
-        <figure className="v2-design-fig">
-          <img
-            src={`${BASE}img/overview-960.webp`}
-            srcSet={`${BASE}img/overview-960.webp 960w, ${BASE}img/overview-1920.webp 1920w`}
-            sizes="(max-width: 920px) 100vw, 880px"
-            width="1920"
-            height="1224"
-            loading="lazy"
-            decoding="async"
-            alt="Study design: pleural and peritoneal mesothelioma samples from PITT, UPENN and RPCI tissue microarrays undergo 7-color multiplex staining, followed by downstream analysis of cell type phenotypes, association with clinical features, and cell-cell contact."
-          />
-        </figure>
       </section>
 
       <section className="container v2-section v2-about" aria-labelledby="v2-about-h">

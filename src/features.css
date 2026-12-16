@@ -4,11 +4,6 @@
   --chart-muted: #d6d1c7;  /* "unknown / not specified" groups */
   --chart-grid: #ece9e3;
 }
-.theme-classic {
-  --chart: var(--navy-600);
-  --chart-muted: #cfd8e6;
-  --chart-grid: #e8edf4;
-}
 
 /* ---------- Review panel ---------- */
 .feature-review { position: fixed; left: 16px; bottom: 16px; z-index: 61; font-size: .85rem; }

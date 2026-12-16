@@ -20,34 +20,27 @@ export const FEATURES = [
     title: 'Data statistics tab',
     summary:
       'A “Statistics” tab on the Data page, next to the image browser: charts of the cores selected by the filters (institute, case type, subtype, grade, age, exposure and more, plus cell-count and survival distributions). Clicking a bar narrows the filters and shows those cores.',
-    approved: false,
+    approved: true, // approved Dec 15, 2026
   },
   {
     id: 'dataTools',
     title: 'Data browser tools',
     summary:
       'Shareable links that keep the current filters, a “Download table (CSV)” button for the filtered cores, and ← / → keys to step through cores.',
-    approved: false,
+    approved: true, // approved Dec 15, 2026
   },
   {
     id: 'viewer',
     title: 'Interactive image viewer',
     summary:
       'On the Data page: zoom (scroll, pinch, + / −) and drag to pan; clip a region with a rectangle or a freehand outline and download it as a full-resolution PNG or copy it; brightness and contrast sliders (applied to clips too); full screen.',
-    approved: false,
-  },
-  {
-    id: 'homeV2',
-    title: 'Redesigned home page and menus',
-    summary:
-      'A calmer, more “journal resource” home page: the key numbers sit in a clean row under the headline (no floating strip), three cards say what you can do (browse the data, the imaging panels, cite the atlas), the About text is split into short paragraphs with an “At a glance” summary, and the paper is shown as a proper citation with DOI. Menus: Home · Data · Citation · Contact at the top; the footer no longer repeats the top menu (it keeps only Publication and Lab links) and no longer links the Site visitors page (still reachable at #visitors). Switch off to compare with the current page.',
-    approved: false,
+    approved: true, // approved Dec 15, 2026
   },
   {
     id: 'citeFormats',
     title: 'More citation formats',
     summary: 'Adds BibTeX and RIS (for EndNote, Zotero, Mendeley) next to APA and MLA on the Citation page.',
-    approved: false,
+    approved: true, // approved Dec 15, 2026
   },
 ];
 

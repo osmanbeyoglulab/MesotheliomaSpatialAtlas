@@ -1,9 +1,10 @@
 /* ===== Pearl theme, site-wide =====
-   Applies whenever the Original theme is not selected (<html> without class "theme-classic").
+   The site's only design. (Selectors start with :root:not(.theme-classic) from when an
+   "Original" theme could be switched on; that class is no longer ever set, so they always match.)
    Two colors: pearl (the mesothelioma awareness color) for surfaces, and blue (mesothelioma's
    second awareness color) for accents: buttons, links, selections, charts, footer.
    The base styles in styles.css are written with navy tokens; here they are remapped.
-   To try another accent, change the five --accent values below. The Original theme is untouched. */
+   To try another accent, change the five --accent values below. */
 
 :root:not(.theme-classic) {
   --accent-900: #0f2a59;  /* deepest blue: footer, hero panel shade */
@@ -100,7 +101,6 @@
 :root:not(.theme-classic) .primary-nav a[aria-current='page'] { background: var(--accent-700); }
 :root:not(.theme-classic) .primary-nav a:hover { color: var(--accent-800); }
 :root:not(.theme-classic) .brand-logo { background: radial-gradient(circle at 35% 30%, var(--accent-600), var(--accent-900)); }
-:root:not(.theme-classic) .theme-switch button[aria-pressed='true'] { background: var(--accent-700); }
 
 /* ===== Home: text on the left, the study overview figure on the right =====
    The figure replaces the ribbon in this theme; the figure section lower on the page

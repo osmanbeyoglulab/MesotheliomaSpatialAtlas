@@ -1,20 +1,16 @@
 import { useEffect, useState } from 'react';
 import { IconClose, IconMenu } from './Icons.jsx';
-import { useFeature } from '../features.js';
 
+// The first item is the home page (route #about), so it is called Home.
 const NAV = [
-  ['about', 'About'],
+  ['about', 'Home'],
   ['data', 'Data'],
-  ['contact', 'Contact'],
   ['citation', 'Citation'],
+  ['contact', 'Contact'],
 ];
 
 export default function Header({ page }) {
   const [open, setOpen] = useState(false);
-  // Redesign (feature "homeV2"): the first item is the home page, so call it Home;
-  // order: Home · Data · Citation · Contact
-  const v2 = useFeature('homeV2');
-  const nav = v2 ? [['about', 'Home'], ['data', 'Data'], ['citation', 'Citation'], ['contact', 'Contact']] : NAV;
   useEffect(() => setOpen(false), [page]);
 
   return (
@@ -40,7 +36,7 @@ export default function Header({ page }) {
           {open ? <IconClose /> : <IconMenu />}
         </button>
         <nav id="primary-nav" className={`primary-nav${open ? ' open' : ''}`} aria-label="Primary">
-          {nav.map(([id, label]) => (
+          {NAV.map(([id, label]) => (
             <a key={id} href={`#${id}`} aria-current={page === id ? 'page' : undefined}>
               {label}
             </a>

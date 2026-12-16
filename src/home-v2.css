@@ -1,6 +1,5 @@
-/* ===== Redesigned home page (feature "homeV2") =====
-   Uses the theme tokens (--navy-* / --accent-*, --pearl-*, --line, --muted), so it follows
-   both Pearl and Original. */
+/* ===== Home page (Pearl design) =====
+   Uses the theme tokens (--navy-* / --accent-*, --pearl-*, --line, --muted). */
 
 /* Hero: no decorative line under it; numbers follow in their own row */
 .home-v2 .hero { border-bottom: 0; }
@@ -60,14 +59,6 @@
   .v2-facts-row > div:nth-child(-n+2) { border-top: 0; }
   .v2-section { padding-top: 36px; }
 }
-
-/* Study design figure (Original theme; Pearl has it in the hero) */
-:root:not(.theme-classic) .v2-design { display: none; }
-.v2-design-fig {
-  margin: 0; max-width: 880px; padding: 20px; background: #fff;
-  border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
-}
-.v2-design-fig img { display: block; width: 100%; height: auto; }
 
 /* Footer (redesign): brand + icons, then two labeled link columns (no repeat of the top menu) */
 .footer-v2-grid {
