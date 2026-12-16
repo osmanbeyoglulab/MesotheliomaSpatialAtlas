@@ -6,7 +6,7 @@
 }
 
 /* ---------- Footer visit counter ---------- */
-.footer-copy { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; }
+.footer-copy { display: flex; flex-wrap: wrap; justify-content: center; text-align: center; gap: 8px 16px; }
 .visit-counter { display: inline-flex; align-items: center; gap: 8px; }
 .visit-counter.is-placeholder { opacity: .75; font-style: italic; }
 .visit-dot { width: 7px; height: 7px; border-radius: 50%; background: #4cc38a; box-shadow: 0 0 0 3px rgba(76,195,138,.2); }
