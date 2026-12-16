@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { DOI_URL, FILTERS, PAPER_TITLE, PAPER_URL, TYPES } from '../config.js';
 import { useCores } from '../hooks/useCores.js';
-import { IconArrow, IconFilter, IconLayers, IconQuote } from '../components/Icons.jsx';
+import { IconArrow, IconChart, IconLayers, IconQuote } from '../components/Icons.jsx';
 
 // Body of the home page, below the hero (see About.jsx): key numbers, what you can do,
 // and the About text.
@@ -60,14 +60,15 @@ export function HomeBody() {
       <section className="container v2-section" aria-labelledby="v2-explore">
         <h2 id="v2-explore" className="v2-h2">Explore the atlas</h2>
         <div className="v2-cards">
-          <a className="v2-card v2-card-link" href="#data">
-            <span className="v2-icon" aria-hidden><IconFilter /></span>
-            <h3>Browse the data</h3>
+          <a className="v2-card v2-card-link" href="#data?view=stats">
+            <span className="v2-icon" aria-hidden><IconChart /></span>
+            <h3>Explore the statistics</h3>
             <p>
-              Filter {f ? f.cores : 'all'} cores by {FILTERS.length} clinical and pathological features (institute, case
-              type, subtype, grade, age, asbestos exposure and more), then view each core’s H&amp;E and mIF images.
+              See how the {f ? `${f.cores} ` : ''}cores break down by {FILTERS.length} clinical and pathological features
+              (institute, case type, subtype, grade, age, asbestos exposure and more), with cell counts and survival.
+              Click any bar to narrow the selection and view those cores’ images.
             </p>
-            <span className="v2-more">Open the data browser <IconArrow width="16" height="16" /></span>
+            <span className="v2-more">Open the statistics <IconArrow width="16" height="16" /></span>
           </a>
 
           <div className="v2-card">

@@ -43,5 +43,6 @@ export const IconCamera = (p) => (<svg {...base} {...p}><path d="M4 8h3l1.5-2.5h
 export const IconZoomBox = (p) => (<svg {...base} {...p}><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /><rect x="7.5" y="7.5" width="6" height="6" rx=".5" /></svg>);
 export const IconMove = (p) => (<svg {...base} {...p}><path d="M12 3v18M3 12h18" /><path d="m9 6 3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3" /></svg>);
 export const IconHome = (p) => (<svg {...base} {...p}><path d="m3 11 9-7 9 7" /><path d="M5 10v10h5v-6h4v6h5V10" /></svg>);
+export const IconChart = (p) => (<svg {...base} {...p}><path d="M4 20h16" /><path d="M7 16v-5" /><path d="M12 16V6" /><path d="M17 16v-8" /></svg>);
 export const IconLayers = (p) => (<svg {...base} {...p}><path d="m12 3 9 5-9 5-9-5 9-5z" /><path d="m3 13 9 5 9-5" /></svg>);
 export const IconQuote = (p) => (<svg {...base} {...p}><path d="M7 7h4v4c0 3-1.5 5-4 6" /><path d="M14 7h4v4c0 3-1.5 5-4 6" /></svg>);
